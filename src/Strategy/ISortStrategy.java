@@ -1,4 +1,5 @@
 package Strategy;
 
-public class ISortStrategy {
+public interface ISortStrategy {
+    void sort(int[] array);
 }

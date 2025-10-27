@@ -1,15 +1,31 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import Strategy.*;
+import Algorithm.*;
+
+import java.util.Arrays;
+import java.util.Random;
+
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        int[] array = generateRandomArray(8);
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+        System.out.println("Original array: " + Arrays.toString(array) + "\n");
+
+        SortContext context = new SortContext(new SortStrategy(new BubbleSort()));
+        context.performSort(array.clone());
+
+        context.setStrategy(new SortStrategy(new QuickSort()));
+        context.performSort(array.clone());
+
+        context.setStrategy(new SortStrategy(new MergeSort()));
+        context.performSort(array.clone());
+    }
+
+    private static int[] generateRandomArray(int size) {
+        Random random = new Random();
+        int[] arr = new int[size];
+        for (int i = 0; i < size; i++) {
+            arr[i] = random.nextInt(100);
         }
+        return arr;
     }
 }
